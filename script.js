@@ -55,12 +55,12 @@ S.background=new THREE.Color(0x0e0e13);S.fog=new THREE.Fog(0x0e0e13,12,55);
 const size=()=>{R.setSize(innerWidth,innerHeight);C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix()};size();onresize=size;
 const box=new THREE.BoxGeometry(1,1,1), cols=[0xff4d24,0x2b2bff,0x7b2bff,0xf4f1ea].map(c=>new THREE.MeshBasicMaterial({color:c}));
 // tunnel of gates and floating pixels
-for(let k=0;k<26;k++){const e=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(14,10)),new THREE.LineBasicMaterial({color:k%2?0xff4d24:0x2b2bff}));e.position.z=-k*5-4;e.rotation.z=k*.13;S.add(e)}
-for(let k=0;k<280;k++){const m=new THREE.Mesh(box,cols[k%4]),a=Math.random()*6.28,r=5+Math.random()*9;m.position.set(Math.cos(a)*r,Math.sin(a)*r,8-Math.random()*135);m.scale.setScalar(.08+Math.random()*.3);m.rotation.set(a,r,0);S.add(m)}
+for(let k=0;k<26;k++){const e=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(18,13)),new THREE.LineBasicMaterial({color:k%2?0xff4d24:0x2b2bff}));e.position.z=-k*5-4;e.rotation.z=k*.13;S.add(e)}
+for(let k=0;k<280;k++){const m=new THREE.Mesh(box,cols[k%4]),a=Math.random()*6.28,r=5+Math.random()*9;m.position.set(Math.cos(a)*r,Math.sin(a)*r,8-Math.random()*135);m.scale.setScalar(.18+Math.random()*.55);m.rotation.set(a,r,0);S.add(m)}
 // logo built from voxels
 const vox=[],st={m:0},im=new Image();
 im.onload=()=>{const c=document.createElement('canvas');c.width=64;c.height=48;const x=c.getContext('2d');x.drawImage(im,0,0,64,48);const px=x.getImageData(0,0,64,48).data;
-for(let y=0;y<48;y++)for(let X=0;X<64;X++)if(px[(y*64+X)*4+3]>120){const m=new THREE.Mesh(box,cols[3]);m.scale.set(.13,.13,.35);
+for(let y=0;y<48;y++)for(let X=0;X<64;X++)if(px[(y*64+X)*4+3]>120){const m=new THREE.Mesh(box,cols[3]);m.scale.set(.2,.2,.5);
 m.userData={to:new THREE.Vector3((X-32)*.135,(24-y)*.135+1.2,-2),from:new THREE.Vector3((Math.random()-.5)*24,(Math.random()-.5)*18,-Math.random()*20)};vox.push(m);S.add(m)}
 gsap.to(st,{m:1,duration:matchMedia('(prefers-reduced-motion:reduce)').matches?0:2.8,ease:'expo.inOut'})};
 im.src='images/logo.png';

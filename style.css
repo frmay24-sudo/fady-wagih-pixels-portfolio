@@ -28,3 +28,21 @@ nav button{min-height:44px}.b{min-height:44px;display:inline-flex;align-items:ce
 #g a{color:var(--k);text-decoration:none;font-weight:700;font-size:.95rem}
 dialog{max-height:86vh;overflow:auto}
 @media(max-width:640px){section{padding:0 20px;min-height:115vh}h1,h2{font-size:clamp(2.1rem,11vw,3.4rem)}#g{grid-template-columns:1fr 1fr}}
+/* bigger designs and elements */
+body{font-size:19px}
+h1,h2{font-size:clamp(3rem,10vw,7rem)}
+.c{max-width:44rem}
+.w{font-size:1.7rem;padding:.8em 0}
+dialog{width:min(96vw,980px)}
+#g{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+#g a{font-size:1.1rem}
+#me{width:200px}
+.logo{height:64px}
+#end{width:240px}
+@media(max-width:640px){
+ h1,h2{font-size:clamp(2.8rem,14vw,4.5rem)}
+ #g{grid-template-columns:1fr}
+ .w{font-size:1.5rem}
+ #me{width:170px}
+ .logo{height:54px}
+}
