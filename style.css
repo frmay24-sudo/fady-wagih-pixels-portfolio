@@ -63,3 +63,10 @@ section.works .c{max-width:1100px;margin:0 auto}
  .proj{box-shadow:6px 6px 0 var(--cat)}
  .cat{font-size:clamp(1.9rem,10vw,2.8rem);margin:56px 0 20px}
 }
+/* Behance cover size 404x316 */
+.works .grid,.grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,404px),404px));justify-content:center}
+.card img,.works img{width:100%;max-width:404px;aspect-ratio:404/316;object-fit:cover}
+@media(max-width:640px){.works .grid,.grid{grid-template-columns:minmax(0,404px)}.card img,.works img{max-width:404px;margin-inline:auto}}
+.plist{grid-template-columns:repeat(auto-fill,minmax(min(100%,404px),404px));justify-content:center}
+.proj img{width:100%;max-width:404px;aspect-ratio:404/316;object-fit:cover;display:block}
+@media(max-width:640px){.plist{grid-template-columns:minmax(0,404px)}}
