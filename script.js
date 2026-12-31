@@ -36,17 +36,24 @@ const PHOTO = "images/fady.jpg";
 // {w:رقم العالم من 0, title:"", img:"مسار الغلاف", url:"رابط المشروع"}
 const PROJECTS = [{"w": 2, "title": "Unofficial Crime YouTube Thumbnail Design", "img": "https://mir-s3-cdn-cf.behance.net/projects/404/a2710f259434735.6b1221190aa1a.png", "url": "https://www.behance.net/gallery/259434735/Unofficial-Crime-YouTube-Thumbnail-Design"}, {"w": 2, "title": "Biology YouTube Thumbnail Design", "img": "https://mir-s3-cdn-cf.behance.net/projects/404/c084f4259300361.Y3JvcCwxNzkyLDE0MDEsMCw1MDE.jpg", "url": "https://www.behance.net/gallery/259300361/Biology-YouTube-Thumbnail-Design"}, {"w": 2, "title": "China vs. The Giants | YouTube Thumbnail Design", "img": "https://mir-s3-cdn-cf.behance.net/projects/404/dfceca259183461.Y3JvcCwxNzkyLDE0MDEsMCw1ODk.jpg", "url": "https://www.behance.net/gallery/259183461/China-vs-The-Giants-YouTube-Thumbnail-Design"}, {"w": 0, "title": "RAWABI | Egyptian Food Advertising Campaign", "img": "https://mir-s3-cdn-cf.behance.net/projects/404/ae67ed255552863.Y3JvcCw4MDgsNjMyLDAsMA.png", "url": "https://www.behance.net/gallery/255552863/RAWABI-Egyptian-Food-Advertising-Campaign"}, {"w": 0, "title": "LIMITLESS Naturals Premium Campaign", "img": "https://mir-s3-cdn-cf.behance.net/projects/404/0fbd8b248140887.Y3JvcCw5OTksNzgyLDAsMA.jpg", "url": "https://www.behance.net/gallery/248140887/LIMITLESS-Naturals-Premium-Campaign"}, {"w": 1, "title": "Seafood Social Media Campaign | 3D Creative Food Ads", "img": "https://mir-s3-cdn-cf.behance.net/projects/404/e1d34e245986669.Y3JvcCw5NDIsNzM3LDAsMA.jpg", "url": "https://www.behance.net/gallery/245986669/Seafood-Social-Media-Campaign-3D-Creative-Food-Ads"}, {"w": 0, "title": "Ramadan Visual Concept for El Ezaby Pharmacy", "img": "https://mir-s3-cdn-cf.behance.net/projects/404/4bfe44245969821.Y3JvcCwxMzY0LDEwNjcsMCwxMg.jpg", "url": "https://www.behance.net/gallery/245969821/Ramadan-Visual-Concept-for-El-Ezaby-Pharmacy"}, {"w": 3, "title": "Best of 2025 | Graphic Design Highlights", "img": "https://mir-s3-cdn-cf.behance.net/projects/404/a9d3e1245969503.Y3JvcCw5MjgsNzI2LDAsMA.jpg", "url": "https://www.behance.net/gallery/245969503/Best-of-2025-Graphic-Design-Highlights"}, {"w": 0, "title": "Limitless Naturals – Daily Health Support Campaign", "img": "https://mir-s3-cdn-cf.behance.net/projects/404/cbb074241467425.Y3JvcCwxMDgwLDg0NCwwLDI1MQ.jpg", "url": "https://www.behance.net/gallery/241467425/Limitless-Naturals-Daily-Health-Support-Campaign"}, {"w": 0, "title": "El Abd Patisserie | New Year Campaign - Visual Art", "img": "https://mir-s3-cdn-cf.behance.net/projects/404/358677241424131.Y3JvcCwyNTE3LDE5NjgsMTE4LDA.jpg", "url": "https://www.behance.net/gallery/241424131/El-Abd-Patisserie-New-Year-Campaign-Visual-Art"}, {"w": 0, "title": "Strongville Haircare Campaign", "img": "https://mir-s3-cdn-cf.behance.net/projects/404/f302fa233127197.Y3JvcCwxNDAwLDEwOTUsMCwxMjE.png", "url": "https://www.behance.net/gallery/233127197/Strongville-Haircare-Campaign"}, {"w": 1, "title": "unofficial design for food companies", "img": "https://mir-s3-cdn-cf.behance.net/projects/404/c4a5e2230632481.Y3JvcCwxMzk5LDEwOTUsMCww.png", "url": "https://www.behance.net/gallery/230632481/unofficial-design-for-food-companies"}];
 // ======================
-const $=s=>document.querySelector(s), d=$('#d');
+const $=s=>document.querySelector(s);
 let en=false;
 if(PHOTO){$('#me').src=PHOTO;$('#me').hidden=false}
 const W=[['الإعلانات','Advertising','#ff4d24'],['سوشيال ميديا','Social Media','#2b2bff'],['مصغرات يوتيوب','YouTube Thumbnails','#7b2bff'],['أبرز الأعمال','Highlights','#f4f1ea']];
-W.forEach((w,n)=>{const b=document.createElement('button');b.className='w';b.innerHTML='<span style="color:'+w[2]+'">●</span> '+w[0];b.dataset.en=w[1];b.dataset.ar=w[0];b.style.borderInlineStart='6px solid '+w[2];b.style.paddingInlineStart='14px';
-b.onclick=()=>{$('#t').textContent=w[en?1:0];$('#t').style.color=w[2]==='#f4f1ea'?'#0e0e13':w[2];document.querySelector('#d').style.borderTop='8px solid '+w[2];const g=$('#g');g.textContent='';
-const l=PROJECTS.filter(p=>p.w===n);
-l.forEach(p=>{const a=document.createElement('a'),i=new Image();a.href=p.url;a.target='_top';i.src=p.img;i.alt=p.title;a.append(i,p.title);g.append(a)});
-if(!l.length)g.textContent=en?'Projects are on Behance for now.':'المشاريع على بيهانس حاليًا.';d.showModal()};$('#worlds').append(b)});
+W.forEach((w,n)=>{
+ const chip=document.createElement('a');chip.className='chip';chip.href='#cat-'+n;chip.style.borderColor=w[2];chip.style.color=w[2];
+ const chipTxt=document.createElement('span');chipTxt.dataset.en=w[1];chipTxt.dataset.ar=w[0];chipTxt.textContent=w[0];chip.append(chipTxt);$('#catnav').append(chip);
+ const head=document.createElement('h3');head.className='cat';head.id='cat-'+n;head.style.color=w[2];head.style.borderInlineStart='8px solid '+w[2];
+ const headTxt=document.createElement('span');headTxt.dataset.en=w[1];headTxt.dataset.ar=w[0];headTxt.textContent=w[0];head.append(headTxt);$('#worlds').append(head);
+ const list=document.createElement('div');list.className='plist';
+ PROJECTS.filter(p=>p.w===n).forEach(p=>{
+  const a=document.createElement('a');a.className='proj';a.href=p.url;a.target='_top';a.style.setProperty('--cat',w[2]);
+  const i=document.createElement('img');i.src=p.img;i.alt=p.title;i.loading='lazy';i.width=404;i.height=316;
+  const t=document.createElement('span');t.className='ptitle';t.textContent=p.title;
+  a.append(i,t);list.append(a)});
+ $('#worlds').append(list)});
 $('#lang').onclick=()=>{en=!en;document.documentElement.lang=en?'en':'ar';document.documentElement.dir=en?'ltr':'rtl';$('#lang').textContent=en?'عربي':'EN';
-document.querySelectorAll('[data-en]').forEach(e=>{if(e.classList.contains('w')){e.innerHTML='<span style="color:'+W[[...document.querySelectorAll('.w')].indexOf(e)][2]+'">●</span> '+(en?e.dataset.en:e.dataset.ar)}else{e.dataset.ar??=e.textContent;e.textContent=en?e.dataset.en:e.dataset.ar}})};
+document.querySelectorAll('[data-en]').forEach(e=>{e.dataset.ar??=e.textContent;e.textContent=en?e.dataset.en:e.dataset.ar})};
 
 if(window.THREE&&window.gsap){
 const R=new THREE.WebGLRenderer({antialias:true}),S=new THREE.Scene(),C=new THREE.PerspectiveCamera(60,1,.1,200);
@@ -68,7 +75,7 @@ C.position.z=9;
 if(window.ScrollTrigger){gsap.registerPlugin(ScrollTrigger);
 gsap.to(C.position,{z:-112,ease:'none',scrollTrigger:{start:0,end:'max',scrub:1}});
 gsap.to('#bar',{scaleX:1,startAt:{scaleX:0},ease:'none',scrollTrigger:{start:0,end:'max',scrub:true}});
-gsap.utils.toArray('section').slice(1).forEach(s=>gsap.from(s.firstElementChild,{rotationY:35,z:-400,opacity:0,scrollTrigger:{trigger:s,start:'top 80%',end:'top 20%',scrub:1}}))}
+gsap.utils.toArray('section:not(.works)').slice(1).forEach(s=>gsap.from(s.firstElementChild,{rotationY:35,z:-400,opacity:0,scrollTrigger:{trigger:s,start:'top 80%',end:'top 20%',scrub:1}}))}
 let mx=0,my=0;onpointermove=e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5};
 R.setAnimationLoop(()=>{const fit=Math.min(1,C.aspect*1.1);vox.forEach(m=>{const u=m.userData;m.position.lerpVectors(u.from,u.to,st.m);m.position.x*=fit;m.position.y=(m.position.y-1.2)*fit+1.2});
 C.position.x+=(mx*2-C.position.x)*.04;C.position.y+=(-my*1.5-C.position.y)*.04;R.render(S,C)});}
