@@ -160,7 +160,7 @@ function frame(now){
   var dx=x-PX,dy=yy-PY,d2=dx*dx+dy*dy;
   if(d2<14400&&d2>1){var d=Math.sqrt(d2),f=(120-d)/120*26;x+=dx/d*f;yy+=dy/d*f;}
   ctx.globalAlpha=0.45;
-  ctx.fillStyle=pal[j%pal.length];
+  ctx.fillStyle=(window.__catColor&&j%2===0)?window.__catColor:pal[j%pal.length];
   var sz=p.size*(0.7+p.seed3*0.8);
   ctx.fillRect(x-sz/2,yy-sz/2,sz,sz);
  }
@@ -192,7 +192,7 @@ workH2:"كل مشروع.<br><span class=\"outline-dark\">عالم لوحده.</s
 workP:"22 محطة. دوس على أي مشروع عشان تفتحه على بيهانس.",
 catAdvK:"04 / أعمال — إعلان",catAdv:"إعلان",
 catSocialK:"04 / أعمال — سوشيال ميديا",catSocial:"سوشيال ميديا",
-catThumbK:"04 / أعمال — ثامبنيلز",catThumb:"ثامبنيلز",
+catThumbK:"04 / أعمال — مصغرات يوتيوب",catThumb:"مصغرات يوتيوب",
 catHighK:"04 / أعمال — مختارات",catHigh:"مختارات",
 openProject:"افتح المشروع ↗",
 motionKicker:"05 / موشن وفيديو",
@@ -254,3 +254,15 @@ if(chName){
   },{passive:true});
 }
 })();
+
+/* category colors */
+(function(){var colors={adv:"#FF4D24",social:"#2B2BFF",thumb:"#7B2BFF",high:"#0E0E13"};
+var names={adv:["ADVERTISING","إعلانات"],social:["SOCIAL MEDIA","سوشيال ميديا"],thumb:["YOUTUBE THUMBNAILS","مصغرات يوتيوب"],high:["HIGHLIGHTS","أبرز الأعمال"]};
+function upd(){var mid=innerHeight/2,cur=null;
+document.querySelectorAll("[data-cat]").forEach(function(el){var r=el.getBoundingClientRect();if(r.top<mid&&r.bottom>mid)cur=el.getAttribute("data-cat");});
+var ind=document.querySelector(".chapter-indicator");
+if(cur&&ind){ind.style.borderColor=colors[cur];ind.style.color=colors[cur];
+var ar=document.documentElement.lang==="ar";var nm=document.getElementById("chName");if(nm)nm.textContent=names[cur][ar?1:0];}
+document.documentElement.style.setProperty("--cat-current",cur?colors[cur]:"#FF4D24");
+window.__catColor=cur?colors[cur]:null;}
+addEventListener("scroll",upd,{passive:true});upd();})();
