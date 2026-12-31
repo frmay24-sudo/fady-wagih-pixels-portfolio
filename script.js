@@ -86,6 +86,17 @@ function fwPoints(){
  return pts;
 }
 var FW=fwPoints();
+var LOGO=null;
+(function(){var img=document.querySelector(".brand img");if(!img)return;
+ function sample(){try{var c=document.createElement("canvas");c.width=600;c.height=300;
+  var x=c.getContext("2d");var r=Math.min(560/img.naturalWidth,260/img.naturalHeight);
+  var w=img.naturalWidth*r,h=img.naturalHeight*r;
+  x.drawImage(img,(600-w)/2,(300-h)/2,w,h);
+  var data=x.getImageData(0,0,600,300).data,pts=[];
+  for(var yy=0;yy<300;yy+=4)for(var xx=0;xx<600;xx+=4)
+   if(data[(yy*600+xx)*4+3]>60)pts.push([xx/600,yy/300]);
+  if(pts.length>200)LOGO=pts;}catch(e){}}
+ if(img.complete&&img.naturalWidth)sample();else img.addEventListener("load",sample);})();
 function shapePoint(shape,p,t){
  var cx=W*0.5,cy=H*0.5,s=p.seed,s2=p.seed2;
  if(shape===0){
@@ -93,7 +104,8 @@ function shapePoint(shape,p,t){
   return [cx+Math.cos(a)*r*1.5,cy+Math.sin(a)*r*0.75];
  }
  if(shape===1||shape===5){
-  var pt=FW[Math.floor(s*FW.length)%FW.length];
+  var SRC=(shape===5&&LOGO)?LOGO:FW;
+  var pt=SRC[Math.floor(s*SRC.length)%SRC.length];
   var w=Math.min(W*0.86,900),h=w*0.5;
   return [cx-w/2+pt[0]*w,cy-h/2+pt[1]*h];
  }
@@ -108,7 +120,7 @@ function shapePoint(shape,p,t){
  return [s*W,s2*H];
 }
 function anchors(){
- var ids=["spark","designer","craft","work","finale"],shapes=[0,1,2,3,5],out=[];
+ var ids=["spark","designer","craft","work","motion","packages","finale"],shapes=[0,1,2,3,2,3,5],out=[];
  ids.forEach(function(id,i){var el=document.getElementById(id);
   if(el)out.push({y:el.offsetTop,shape:shapes[i]});});
  var work=document.getElementById("work");
@@ -122,6 +134,10 @@ function resize(){W=window.innerWidth;H=window.innerHeight;
 window.addEventListener("resize",resize);resize();
 setTimeout(resize,600);setTimeout(resize,2000);
 function ease(t){return t<0.5?2*t*t:1-Math.pow(-2*t+2,2)/2;}
+var PX=-9999,PY=-9999;
+window.addEventListener("pointermove",function(e){PX=e.clientX;PY=e.clientY;},{passive:true});
+window.addEventListener("pointerdown",function(e){PX=e.clientX;PY=e.clientY;},{passive:true});
+window.addEventListener("touchmove",function(e){if(e.touches[0]){PX=e.touches[0].clientX;PY=e.touches[0].clientY;}},{passive:true});
 function frame(now){
  var t=now*0.001,y=window.scrollY+window.innerHeight*0.5;
  var a=KEYS[0],b=KEYS[KEYS.length-1];
@@ -130,13 +146,21 @@ function frame(now){
  if(y>KEYS[KEYS.length-1].y){a=b=KEYS[KEYS.length-1];}
  var span=Math.max(1,b.y-a.y),mix=a===b?0:ease(Math.min(1,Math.max(0,(y-a.y)/span)));
  ctx.clearRect(0,0,W,H);
+ var dark=document.documentElement.getAttribute("data-theme")==="dark";
+ var fg=dark?"#F4F1EA":"#0E0E13";
+ var PAL={0:["#FF4D24","#7B2BFF","#2B2BFF",fg],1:["#2B2BFF","#7B2BFF","#FF4D24",fg],
+  2:["#7B2BFF","#FF4D24","#2B2BFF",fg],3:["#FF4D24","#FF4D24","#7B2BFF","#2B2BFF"],
+  4:["#FF4D24","#2B2BFF","#7B2BFF",fg],5:["#FF4D24","#7B2BFF","#2B2BFF",fg]};
+ var pal=PAL[(mix<0.5?a.shape:b.shape)]||PAL[0];
  for(var j=0;j<parts.length;j++){var p=parts[j];
   var p1=shapePoint(a.shape,p,t),p2=shapePoint(b.shape,p,t);
   var drift=Math.sin(t*0.9+p.phase)*5;
   var x=p1[0]+(p2[0]-p1[0])*mix+drift;
   var yy=p1[1]+(p2[1]-p1[1])*mix+Math.cos(t*0.7+p.phase)*5;
+  var dx=x-PX,dy=yy-PY,d2=dx*dx+dy*dy;
+  if(d2<14400&&d2>1){var d=Math.sqrt(d2),f=(120-d)/120*26;x+=dx/d*f;yy+=dy/d*f;}
   ctx.globalAlpha=0.45;
-  ctx.fillStyle=p.color;
+  ctx.fillStyle=pal[j%pal.length];
   var sz=p.size*(0.7+p.seed3*0.8);
   ctx.fillRect(x-sz/2,yy-sz/2,sz,sz);
  }
@@ -144,4 +168,89 @@ function frame(now){
  requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
+})();
+
+/* === Language + theme toggles (degrade gracefully without JS) === */
+;(function(){
+"use strict";
+var AR={
+navCta:"ابدأ مشروعك ↗",
+heroKicker:"01 / الشرارة — هوية شخصية · 2027",
+heroSub:"مصمم إبداعي × ذكاء اصطناعي × موشن. اسكرول — والبكسلات هتحكي الحكاية.",
+scrollCue:"اسكرول الحكاية ↓",
+designerKicker:"02 / المصمم",
+designerH2:"أنا مش بصمم وخلاص.<br>أنا ببني <em>أفكار بصرية.</em>",
+designerP:"مصمم إبداعي شغال في الهوية البصرية وحملات الإعلان والموشن جرافيك والفيجوالز بالذكاء الاصطناعي. الاستراتيجية الأول، والبكسلات بعدها — كل تصميم عنده مهمة يعملها.",
+cProjects:"مشروع",cApprec:"تقدير",cViews:"مشاهدة مشروع",
+craftKicker:"03 / الحرفة",
+svc1t:"هوية بصرية",svc1p:"هويات بصرية مبنية كنظام مش مجرد لوجو — علامة وخطوط وألوان وموشن بيتكلموا لغة واحدة.",
+svc2t:"إعلان",svc2p:"فيجوالز حملات توقف السكرول وتوصل فكرة واحدة واضحة للجمهور الصح.",
+svc3t:"موشن",svc3p:"موشن جرافيك وفيديو كل فريم فيه بيحكي معنى اللحظة.",
+svc4t:"فيجوالز AI",svc4p:"الذكاء الاصطناعي كمضاعف إبداعي — بتوجيه عين مصمم ولمسته الأخيرة.",
+workKicker:"04 / الأعمال",
+workH2:"كل مشروع.<br><span class=\"outline-dark\">عالم لوحده.</span>",
+workP:"22 محطة. دوس على أي مشروع عشان تفتحه على بيهانس.",
+catAdvK:"04 / أعمال — إعلان",catAdv:"إعلان",
+catSocialK:"04 / أعمال — سوشيال ميديا",catSocial:"سوشيال ميديا",
+catThumbK:"04 / أعمال — ثامبنيلز",catThumb:"ثامبنيلز",
+catHighK:"04 / أعمال — مختارات",catHigh:"مختارات",
+openProject:"افتح المشروع ↗",
+motionKicker:"05 / موشن وفيديو",
+motionH2:"حكايات<br><span class=\"outline-dark\">بتتحرك.</span>",
+motionP:"الموشن مش زخرفة. كل فريم بيحكي معنى اللحظة.",
+requestMotion:"اطلب موشن ↗",
+pkgKicker:"06 / الباقات",
+pkgH2:"اختار<br><span class=\"outline-dark\">خطوتك الجاية.</span>",
+pkgP:"3 طرق نشتغل بيها مع بعض. كلمني ونظبط النطاق المناسب لهدفك.",
+pkgCta:"ابدأ على واتساب ↗",
+finaleKicker:"07 / النهاية — دورك",
+finaleH2:"يلا نبني<br>المحطة <em>الجاية.</em>",
+finaleCta:"ابدأ على واتساب ↗"
+};
+var EN={};
+document.querySelectorAll("[data-i18n]").forEach(function(el){
+  EN[el.getAttribute("data-i18n")]=el.innerHTML;
+});
+function applyLang(lang){
+  document.documentElement.setAttribute("lang",lang);
+  document.documentElement.setAttribute("dir",lang==="ar"?"rtl":"ltr");
+  document.querySelectorAll("[data-i18n]").forEach(function(el){
+    var k=el.getAttribute("data-i18n");
+    el.innerHTML=(lang==="ar"&&AR[k])?AR[k]:(EN[k]||el.innerHTML);
+  });
+  document.querySelectorAll("[data-en][data-ar]").forEach(function(el){
+    el.textContent=lang==="ar"?el.getAttribute("data-ar"):el.getAttribute("data-en");
+  });
+  var btn=document.getElementById("langToggle");
+  if(btn)btn.textContent=lang==="ar"?"EN":"عربي";
+  try{localStorage.setItem("pixels-lang",lang);}catch(e){}
+  window.dispatchEvent(new Event("scroll"));
+}
+function applyTheme(theme){
+  document.documentElement.setAttribute("data-theme",theme);
+  var btn=document.getElementById("themeToggle");
+  if(btn)btn.textContent=theme==="dark"?"☀":"☾";
+  try{localStorage.setItem("pixels-theme",theme);}catch(e){}
+}
+var lang="en",theme="light";
+try{
+  lang=localStorage.getItem("pixels-lang")||"en";
+  theme=localStorage.getItem("pixels-theme")||
+    (window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+}catch(e){}
+applyLang(lang);applyTheme(theme);
+var lb=document.getElementById("langToggle"),tb=document.getElementById("themeToggle");
+if(lb)lb.addEventListener("click",function(){lang=lang==="ar"?"en":"ar";applyLang(lang);});
+if(tb)tb.addEventListener("click",function(){theme=theme==="dark"?"light":"dark";applyTheme(theme);});
+/* chapter indicator language */
+var chName=document.getElementById("chName");
+if(chName){
+  var orig=chName.textContent;
+  window.addEventListener("scroll",function(){
+    if(document.documentElement.getAttribute("lang")!=="ar")return;
+    var mid=window.scrollY+window.innerHeight*0.5,cur=null;
+    document.querySelectorAll(".scene").forEach(function(s){if(s.offsetTop<=mid)cur=s;});
+    if(cur&&cur.getAttribute("data-name-ar"))chName.textContent=cur.getAttribute("data-name-ar");
+  },{passive:true});
+}
 })();
